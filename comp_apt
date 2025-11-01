@@ -1,0 +1,130 @@
+//project on BANKING MANAGEMENT SYSTEM
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Account {
+    int accountNumber;
+    string name;
+    string type;
+    float balance;
+};
+
+int main() {
+    Account accounts[100]; // Can store up to 100 accounts
+    int n = 0; // Number of accounts
+    int choice;
+
+    do {
+        cout << "\n--- Bank Management System ---\n";
+        cout << "1. Create Account\n2. Deposit\n3. Withdraw\n4. Check Balance\n5. Display All Accounts\n6. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch(choice) {
+            case 1: { // Create Account
+                cout << "Enter Account Number: ";
+                cin >> accounts[n].accountNumber;
+                cin.ignore();
+
+                cout << "Enter Account Holder Name: ";
+                getline(cin, accounts[n].name);
+
+                cout << "Enter Account Type (Saving/Current): ";
+                getline(cin, accounts[n].type);
+
+                cout << "Enter Initial Balance: ";
+                cin >> accounts[n].balance;
+
+                n++;
+                cout << "Account created successfully!\n";
+                break;
+            }
+
+            case 2: { // Deposit
+                int accNo;
+                float amount;
+                cout << "Enter Account Number: ";
+                cin >> accNo;
+                cout << "Enter Deposit Amount: ";
+                cin >> amount;
+
+                bool found = false;
+                for(int i=0; i<n; i++) {
+                    if(accounts[i].accountNumber == accNo) {
+                        accounts[i].balance += amount;
+                        cout << "Deposit successful! New Balance: " << accounts[i].balance << "\n";
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) cout << "Account not found!\n";
+                break;
+            }
+
+            case 3: { // Withdraw
+                int accNo;
+                float amount;
+                cout << "Enter Account Number: ";
+                cin >> accNo;
+                cout << "Enter Withdrawal Amount: ";
+                cin >> amount;
+
+                bool found = false;
+                for(int i=0; i<n; i++) {
+                    if(accounts[i].accountNumber == accNo) {
+                        if(accounts[i].balance >= amount) {
+                            accounts[i].balance -= amount;
+                            cout << "Withdrawal successful! New Balance: " << accounts[i].balance << "\n";
+                        } else {
+                            cout << "Insufficient balance!\n";
+                        }
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) cout << "Account not found!\n";
+                break;
+            }
+
+            case 4: { // Check Balance
+                int accNo;
+                cout << "Enter Account Number: ";
+                cin >> accNo;
+
+                bool found = false;
+                for(int i=0; i<n; i++) {
+                    if(accounts[i].accountNumber == accNo) {
+                        cout << "Account Holder: " << accounts[i].name << "\n";
+                        cout << "Account Type: " << accounts[i].type << "\n";
+                        cout << "Balance: " << accounts[i].balance << "\n";
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) cout << "Account not found!\n";
+                break;
+            }
+
+            case 5: { // Display All Accounts
+                cout << "\nAccNo\tName\tType\tBalance\n";
+                for(int i=0; i<n; i++) {
+                    cout << accounts[i].accountNumber << "\t" << accounts[i].name << "\t"
+                         << accounts[i].type << "\t" << accounts[i].balance << "\n";
+                }
+                break;
+            }
+
+            case 6:
+                cout << "Exiting...\n";
+                break;
+
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+
+    } while(choice != 6);
+
+    return 0;
+}
